@@ -1,34 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Layout } from './components/layout/Layout'
+import { CatalogPage } from './pages/CatalogPage'
+import { CheckoutPage } from './pages/CheckoutPage'
+import { ReceiptPage } from './pages/ReceiptPage'
+import { SalesHistoryPage } from './pages/SalesHistoryPage'
+import { InventoryPage } from './pages/InventoryPage'
+import { AddArtworkPage } from './pages/AddArtworkPage'
+import { EditArtworkPage } from './pages/EditArtworkPage'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<CatalogPage />} />
+          <Route path="checkout" element={<CheckoutPage />} />
+          <Route path="receipt/:id" element={<ReceiptPage />} />
+          <Route path="sales" element={<SalesHistoryPage />} />
+          <Route path="inventory" element={<InventoryPage />} />
+          <Route path="inventory/new" element={<AddArtworkPage />} />
+          <Route path="inventory/:id/edit" element={<EditArtworkPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
